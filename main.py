@@ -22,7 +22,7 @@ def main() -> None:
     with open(path, "r", encoding="utf-8") as f:
         written = f.read()
     assert written == LINE, "entry.txt does not match LINE exactly"
-    assert 1 <= len(written) <= 200, "entry.txt must be 1-200 characters"
+    assert 1 <= len(written.encode("utf-8")) <= 200, "entry.txt must be 1-200 characters"
     assert "\n" not in written, "entry.txt must be a single line, no newline"
     assert written.strip(), "entry.txt must not be only whitespace"
     print(LINE)
